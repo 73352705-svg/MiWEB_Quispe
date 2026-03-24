@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Factorial de un número</title>
+</head>
+<body>
+
+    <h2>Calcular Factorial</h2>
+
+    <input type="number" id="numero" placeholder="Ingresa un número">
+    <button onclick="calcularFactorial()">Calcular</button>
+
+    <p>Resultado: <span id="resultado"></span></p>
+
+    <script>
+        function calcularFactorial() {
+            let num = parseInt(document.getElementById("numero").value);
+
+            if (isNaN(num) || num < 0) {
+                alert("Ingresa un número válido (mayor o igual a 0)");
+                return;
+            }
+
+            let factorial = 1;
+
+            for (let i = 1; i <= num; i++) {
+                factorial *= i;
+            }
+
+            document.getElementById("resultado").textContent = factorial;
+        }
+    </script>
+
+</body>
+</html>
